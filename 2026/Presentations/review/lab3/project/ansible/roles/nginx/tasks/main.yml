@@ -1,0 +1,20 @@
+---
+- name: install nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: start nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: add site name to /etc/hosts
+  shell: echo "127.0.0.1 {{ domain }}" >> /etc/hosts
+
+- name: deploy site config
+  template:
+    src: shop.conf.j2
+    dest: /etc/nginx/sites-enabled/shop-lab.conf
+    mode: "0644"

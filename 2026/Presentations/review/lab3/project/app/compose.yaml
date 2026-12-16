@@ -1,0 +1,27 @@
+name: shop-lab
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      DB_HOST: localhost
+      DB_NAME: shop
+      DB_USER: shop
+      DB_PASSWORD: shop-lab
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop-lab
+    volumes:
+      - pgdata:/var/lib/postgres/data
+
+volumes:
+  pgdata:
