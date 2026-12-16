@@ -1,0 +1,5 @@
+---
+http_port: 8088
+app_port: 5000
+domain: shop.local
+app_env: staging

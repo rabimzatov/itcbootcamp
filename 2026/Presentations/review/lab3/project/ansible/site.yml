@@ -1,0 +1,7 @@
+---
+- name: Deploy shop site
+  hosts: web
+  become: yes
+
+  roles:
+    - nginx
