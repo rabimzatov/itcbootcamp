@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: lab4
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: python:3.12-alpine
+          command:
+            - python
+            - -c
+            - |
+              import time
+              cache = b"x" * (150 * 1024 * 1024)
+              print("report cache loaded", flush=True)
+              while True:
+                  time.sleep(60)
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 64Mi

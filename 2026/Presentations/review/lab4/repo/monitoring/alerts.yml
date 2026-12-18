@@ -1,0 +1,9 @@
+groups:
+  - name: node
+    rules:
+      - alert: HighCPU
+        expr: node_cpu_seconds_total > 80
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU на {{ $labels.instance }} загружен больше чем на 80%"
