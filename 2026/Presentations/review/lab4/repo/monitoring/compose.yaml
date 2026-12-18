@@ -1,0 +1,13 @@
+name: lab4-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.1
